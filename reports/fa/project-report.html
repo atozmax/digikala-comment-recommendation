@@ -6,14 +6,14 @@
 <style>
   @font-face {
     font-family: "B Nazanin";
-    src: url("../../B Nazanin/BNazanin.ttf") format("truetype");
-    font-weight: 100 900;
+    src: url("fonts/BNazanin.ttf") format("truetype");
+    font-weight: normal;
     font-style: normal;
   }
   @font-face {
     font-family: "Times New Roman";
-    src: url("../../times.ttf") format("truetype");
-    font-weight: 100 900;
+    src: url("fonts/times.ttf") format("truetype");
+    font-weight: normal;
     font-style: normal;
   }
   @page {
@@ -21,7 +21,7 @@
     margin: 16mm 15mm 20mm 15mm;
     @bottom-center {
       content: counter(page);
-      font-family: "Times New Roman", Times, serif;
+      font-family: "Times New Roman", serif;
       font-size: 12pt;
       color: #14375a;
     }
@@ -32,14 +32,16 @@
     padding: 0;
     direction: rtl;
     text-align: justify;
-    font-family: "B Nazanin", Tahoma, sans-serif;
+    font-family: "B Nazanin", serif;
+    font-synthesis: weight;
     font-size: 14pt;
     line-height: 1.85;
     color: #1a1a1a;
   }
   .en, code {
-    font-family: "Times New Roman", Times, serif;
+    font-family: "Times New Roman", serif;
     font-size: 12pt;
+    font-weight: normal;
     direction: ltr;
     unicode-bidi: isolate;
     font-style: normal;
@@ -80,7 +82,7 @@
     margin: 8px 0 14px;
     page-break-inside: avoid;
     font-size: 12pt;
-    font-family: "B Nazanin", Tahoma, sans-serif;
+    font-family: "B Nazanin", serif;
   }
   th, td {
     border: 1px solid #c5d0dc;
@@ -113,10 +115,10 @@
     page-break-inside: avoid;
   }
   .fig .row { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
-  .fig .name { width: 210px; text-align: left; direction: ltr; font-family: "Times New Roman", Times, serif; font-size: 11pt; }
+  .fig .name { width: 210px; text-align: left; direction: ltr; font-family: "Times New Roman", serif; font-size: 11pt; }
   .fig .track { flex: 1; background: #e6eef6; height: 14px; }
   .fig .bar { height: 14px; background: #1f6aa5; }
-  .fig .val { width: 52px; direction: ltr; font-family: "Times New Roman", Times, serif; font-size: 11pt; }
+  .fig .val { width: 52px; direction: ltr; font-family: "Times New Roman", serif; font-size: 11pt; }
   .caption { font-size: 11pt; color: #333; margin-top: 4px; }
   .src { font-size: 11pt; color: #444; }
 </style>
@@ -193,10 +195,10 @@
 کلاس <span class="en">no_idea</span> در همه اجراها ضعیف ماند و <span class="en">F1</span> آن نزدیک ۰٫۴۲ تا ۰٫۴۵ است.
 </p>
 <p>
-چهار <span class="en">transformer</span> بار شدند. بقیه شبکه در همه اجراها منجمد ماند و فقط بخش نوشته‌شده در ستون trainable گرادیان گرفت.
-عدد کل از معماری همان مدل است و عدد trainable با چاپ دفترچه یکی است.
+چهار <span class="en">transformer</span> بار شدند. بقیه شبکه در همه اجراها منجمد ماند و فقط بخش نوشته‌شده در ستون <span class="en">trainable</span> گرادیان گرفت.
+عدد کل از معماری همان مدل است و عدد <span class="en">trainable</span> با چاپ دفترچه یکی است.
 <span class="en">TookaBERT</span> و <span class="en">ParsBERT</span> هر دو <span class="en">BERT</span> دوازده‌بلوکی‌اند. تفاوت کل پارامتر از اندازه واژگان است: ۴۸٬۰۰۰ در برابر ۱۰۰٬۰۰۰.
-سر دسته‌بند <span class="en">XLM-RoBERTa</span> یک لایه پنهان اضافه دارد، برای همین trainable سر آن ۵۹۲٬۸۹۹ است نه ۲٬۳۰۷.
+سر دسته‌بند <span class="en">XLM-RoBERTa</span> یک لایه پنهان اضافه دارد، برای همین <span class="en">trainable</span> سر آن ۵۹۲٬۸۹۹ است نه ۲٬۳۰۷.
 <span class="en">Shiraz</span> از خانواده <span class="en">MobileBERT</span> است و کوچک‌ترین مدل است، ولی آموزشش قبل از ذخیره وزن قطع شد.
 </p>
 <table>
@@ -205,8 +207,8 @@
       <th>مدل</th>
       <th>وزن عمومی</th>
       <th>کل پارامتر</th>
-      <th>بخش trainable</th>
-      <th>پارامتر trainable</th>
+      <th>بخش <span class="en">trainable</span></th>
+      <th>پارامتر <span class="en">trainable</span></th>
     </tr>
   </thead>
   <tbody>
@@ -528,7 +530,7 @@
 </p>
 <table>
   <thead>
-    <tr><th>دور این اجرا</th><th><span class="en">accuracy</span></th><th><span class="en">macro F1</span></th><th><span class="en">no_idea</span> recall</th><th><span class="en">no_idea</span> F1</th></tr>
+    <tr><th>دور این اجرا</th><th><span class="en">accuracy</span></th><th><span class="en">macro F1</span></th><th><span class="en">no_idea recall</span></th><th><span class="en">no_idea F1</span></th></tr>
   </thead>
   <tbody>
     <tr><td>مبدأ، دور ۲ نسخه ۲</td><td>۰٫۸۳۱۲</td><td>۰٫۶۹۷۲</td><td>۰٫۵۶۳۲</td><td>۰٫۴۵۳۸</td></tr>
